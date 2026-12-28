@@ -1,17 +1,19 @@
 name: Job Monitor
 
 on:
+  # Every 30 minutes, at minutes 7 and 37 (the dashboard expects these)
   schedule:
-    - cron: "7,37 * * * *"   # every 30 minutes (the dashboard expects minutes 7 and 37)
-  workflow_dispatch:          # the "Run workflow" button, used by the dashboard's "Run check
-now"
+    - cron: "7,37 * * * *"
+  # The "Run workflow" button
+  workflow_dispatch:
 
+# Lets the run save state.json and companies.txt back to the repo
 permissions:
-  contents: write             # lets the run commit state.json and companies.txt back to the
-repo
+  contents: write
 
+# Never run two checks at once
 concurrency:
-  group: job-monitor          # never run two checks at once (they'd send duplicate alerts)
+  group: job-monitor
   cancel-in-progress: false
 
 jobs:
@@ -28,7 +30,7 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      # Headless Chrome, for careers pages that load their jobs with JavaScript
+      # Headless Chrome, for JavaScript careers pages
       - run: python -m playwright install --with-deps chromium
 
       - name: Check for new jobs
@@ -37,12 +39,12 @@ jobs:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           CHAT_ID: ${{ secrets.CHAT_ID }}
 
+      # Runs even if the check failed, so handled commands are saved
       - name: Save results
-        if: always()              # save Telegram commands already handled, even if the check
-crashed later
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
           git add state.json companies.txt
           git diff --cached --quiet && exit 0
           git commit -m "Update job monitor state"
