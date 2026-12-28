@@ -1,0 +1,10 @@
+# Companies to watch – one per line. Just the name is enough for most companies:
+#   Wiz
+# For Comeet / Workday (or if the wrong board is detected), add the careers link after a "|":
+#   NVIDIA | https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite
+#   BlinkOps | https://www.comeet.com/jobs/blinkops/XX.XXX
+# You can also manage this list from the Telegram group: /add, /remove, /list
+AppsFlyer
+Wiz
+phaseV
+immunai
