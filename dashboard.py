@@ -18,7 +18,7 @@ import ats
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PAGE = os.path.join(ROOT, "dashboard", "index.html")
 PULL_EVERY = 5 * 60  # seconds
-RUN_MINUTES = (7, 37)  # keep in sync with the cron schedule in .github/workflows/scraper.yml
+RUN_MINUTES = (7, 37)  # keep in sync with the cron schedule in .github/workflows/main.yml
 WEEK = 7 * 86400
 
 sync = {"pulled_at": None, "error": None}
